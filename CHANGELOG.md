@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/flakeyard/atom-shell/compare/v0.1.4...v0.2.0) (2026-12-02)
+
+
+### Features
+
+* expose tool config paths for FY-0044 ([#59](https://github.com/flakeyard/atom-shell/issues/59)) ([69ad1f3](https://github.com/flakeyard/atom-shell/commit/69ad1f32d715da6484178e1d4ae1ccc74f729246))
+
 ## [0.1.4](https://github.com/flakeyard/atom-shell/compare/v0.1.3...v0.1.4) (2026-11-19)
 
 
