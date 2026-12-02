@@ -21,6 +21,13 @@ let
       atom = "atom-shell";
       inherit root;
     };
+  # The configuration paths of shellcheck relative to the project's root
+  # (FY-0037, FY-0044), shared by the hook and the shell. .editorconfig belongs
+  # to the project and is never included.
+  toolConfigs = [
+    ".shellcheckrc"
+    "shellcheckrc"
+  ];
 in
 {
   key = toString ./default.nix;
@@ -29,11 +36,11 @@ in
     (upstream "treefmt-nix" atomInputs.treefmt-nix.flakeModule)
     (upstream "git-hooks" atomInputs.git-hooks.flakeModule)
     ./formatter.nix
-    (import ./hooks.nix { inherit root; })
+    (import ./hooks.nix { inherit root toolConfigs; })
     (import ./checks.nix {
       inherit (atomInputs) git-hooks;
       inherit warning;
     })
-    (import ./shell.nix { inherit warning; })
+    (import ./shell.nix { inherit toolConfigs warning; })
   ];
 }

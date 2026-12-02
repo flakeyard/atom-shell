@@ -148,7 +148,9 @@ at plain priority; a project adds to that list, and replaces it with
     the project, without network access. Formatting is checked by
     `checks.treefmt`;
   - `devShells.flakeyard-shell`: shellcheck and shfmt, which atom-workspace
-    joins into `devShells.default`.
+    joins into `devShells.default`, with `passthru.flakeyard.toolConfigs`
+    listing `.shellcheckrc` and `shellcheckrc` ([FY-0044][fy-0044];
+    `.editorconfig` belongs to the project and is never included).
 
 Supported systems are `x86_64-linux` and `aarch64-linux`.
 
@@ -168,9 +170,10 @@ public API is the inputs `treefmt-nix` and `git-hooks`, `flakeModules.default`,
 the hook `shellcheck` and the formatter `shfmt`, the values the atom sets whose
 change rewrites files or fails a project that passed before (the flags of
 shellcheck and shfmt, the type `zsh` that the hook skips), the files it reads,
-the outputs `checks.shell` and `devShells.flakeyard-shell`, the supported
-systems and the oldest supported upstream revisions. Versions of shellcheck and
-shfmt come from the project's nixpkgs and are not part of it.
+the outputs `checks.shell` and `devShells.flakeyard-shell` (including
+`passthru.flakeyard.toolConfigs`), the supported systems and the oldest
+supported upstream revisions. Versions of shellcheck and shfmt come from the
+project's nixpkgs and are not part of it.
 
 The last minor release before a major one contains `nix/next-major.nix`; while
 it exists, the check and the shell warn at evaluation that the next major
@@ -215,6 +218,10 @@ imports the atom as consumers do, with [atom-data-formats][atom-data-formats],
 - `test-configs-editorconfig-assert`: the project's `.editorconfig` on the input
   `treefmt-nix-assert`, a later revision of treefmt-nix whose module of shfmt
   fails with infinite recursion while `useEditorConfig` is true;
+- `test-tool-configs`:
+  `devShells.flakeyard-shell.passthru.flakeyard.toolConfigs` exposes
+  `.shellcheckrc` and `shellcheckrc` (excluding `.editorconfig`) and integrates
+  with `workspace.forbidToolConfigs` of atom-workspace;
 - `test-excluded`, `test-not-excluded`: the project's global excludes skip the
   failing scripts in the check, and other excludes do not;
 - `test-workspace`: the formatter, the check and the shell with atom-workspace;
@@ -266,6 +273,8 @@ not released yet ([FY-0038][fy-0038]).
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0012-develop-in-container.md
 [fy-0042]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0042-set-up-the-dev-container-with-one-command-and-keep-worktrees-inside-it.md
+[fy-0044]:
+  https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0044-forbid-tool-configs-in-atom-workspace.md
 [fy-0016]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0016-pin-form.md
 [fy-0017]:
