@@ -7,7 +7,7 @@
 # .shellcheckrc nor shellcheckrc at its root, and none when it has either, so
 # that shellcheck reads that file alone. The check runs the same entry and
 # arguments.
-{ root }:
+{ root, toolConfigs }:
 { self, ... }:
 {
   _file = ./hooks.nix;
@@ -16,10 +16,7 @@
     { lib, pkgs, ... }:
     let
       # Tracked files only, for a git flake. shellcheck reads both names.
-      shellcheckrc = lib.any (name: builtins.pathExists (self.outPath + "/${name}")) [
-        ".shellcheckrc"
-        "shellcheckrc"
-      ];
+      shellcheckrc = lib.any (name: builtins.pathExists (self.outPath + "/${name}")) toolConfigs;
     in
     {
       pre-commit.settings.hooks.shellcheck = {

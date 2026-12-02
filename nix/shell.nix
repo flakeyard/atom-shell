@@ -1,6 +1,6 @@
 # devShells.flakeyard-shell: the tools of the domain for people (FY-0017);
 # atom-workspace joins it into devShells.default.
-{ warning }:
+{ toolConfigs, warning }:
 {
   _file = ./shell.nix;
 
@@ -13,6 +13,7 @@
             config.pre-commit.settings.hooks.shellcheck.package
             config.treefmt.programs.shfmt.package
           ];
+          passthru.flakeyard = { inherit toolConfigs; };
         }
       );
     };
