@@ -215,9 +215,6 @@ imports the atom as consumers do, with [atom-data-formats][atom-data-formats],
   `test-configs-editorconfig`, `test-configs-nested`: the flags of both tools,
   and the project's `.shellcheckrc`, `shellcheckrc`, `.editorconfig` and a
   `.shellcheckrc` below the root;
-- `test-configs-editorconfig-assert`: the project's `.editorconfig` on the input
-  `treefmt-nix-assert`, a later revision of treefmt-nix whose module of shfmt
-  fails with infinite recursion while `useEditorConfig` is true;
 - `test-tool-configs`:
   `devShells.flakeyard-shell.passthru.flakeyard.toolConfigs` exposes
   `.shellcheckrc` and `shellcheckrc` (excluding `.editorconfig`) and integrates
