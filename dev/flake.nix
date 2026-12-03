@@ -11,13 +11,6 @@
       url = "git+https://github.com/numtide/treefmt-nix?ref=main&rev=36bb2486e0426bb2b4bee60f62378aa45f8a74e2&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # A later revision of treefmt-nix, whose module of shfmt asserts on its
-    # own options while useEditorConfig is true; only the test of
-    # .editorconfig on it uses this input.
-    treefmt-nix-assert = {
-      url = "git+https://github.com/numtide/treefmt-nix?ref=main&rev=a0a97e31a897a3537eea5c49df4f8adaa83b3b37&shallow=1";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     git-hooks = {
       url = "git+https://github.com/cachix/git-hooks.nix?ref=master&rev=26f3f17f0d64137a569aa30ad953a59ab6662be2&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -64,33 +57,32 @@
       lock = builtins.fromJSON (builtins.readFile (root + "/flake.lock"));
       lib-atom-source = builtins.fetchTree lock.nodes.${lock.nodes.root.inputs.lib-atom}.locked;
       lib-atom = (import (lib-atom-source + "/flake.nix")).outputs { };
-      # The atom as a consumer with the inputs projectInputs gets it with
-      # the follows lines of treefmt-nix and git-hooks: its flake's outputs
-      # over the consumer's copies and its own lib-atom, unless given. An
-      # input path:.. would leave the directory of this flake, which the pin
-      # form of action-flake-lock forbids for path inputs.
-      atomFor =
-        projectInputs: given:
+      # The atom as a consumer gets it with the follows lines of treefmt-nix and
+      # git-hooks: its flake's outputs over this flake's copies and its own
+      # lib-atom, unless given. An input path:.. would leave the directory of
+      # this flake, which the pin form of action-flake-lock forbids for path
+      # inputs.
+      atom =
+        given:
         (import (root + "/flake.nix")).outputs (
           {
-            inherit (projectInputs) treefmt-nix git-hooks;
+            inherit (inputs) treefmt-nix git-hooks;
             inherit lib-atom;
           }
           // given
         );
-      # The helpers of the tests for fixture projects with the inputs
-      # projectInputs, from the same revision of lib-atom; every fixture
-      # project imports atom-workspace.
-      testingFor =
-        projectInputs:
-        import (lib-atom-source + "/internal/testing") {
-          inherit root systems;
-          inputs = projectInputs;
-          atom = atomFor projectInputs;
-          imports = [ inputs.atom-workspace.flakeModules.default ];
-          lib-atom = lib-atom.lib;
-        };
-      testing = testingFor inputs;
+      # The helpers of the tests for fixture projects, from the same revision of
+      # lib-atom; every fixture project imports atom-workspace.
+      testing = import (lib-atom-source + "/internal/testing") {
+        inherit
+          inputs
+          root
+          systems
+          atom
+          ;
+        imports = [ inputs.atom-workspace.flakeModules.default ];
+        lib-atom = lib-atom.lib;
+      };
     in
     inputs.flake-parts.lib.mkFlake
       {
@@ -104,7 +96,7 @@
       {
         inherit systems;
         imports = [
-          (atomFor inputs { }).flakeModules.default
+          (atom { }).flakeModules.default
           inputs.atom-data-formats.flakeModules.default
           inputs.atom-markdown.flakeModules.default
           inputs.atom-nix.flakeModules.default
@@ -117,9 +109,6 @@
         _module.args = {
           inherit root testing;
           inherit (testing) facts fixture;
-          # fixtureOn upstream: fixture for projects whose inputs upstream
-          # replace those of this flake, such as treefmt-nix.
-          fixtureOn = upstream: (testingFor (inputs // upstream)).fixture;
         };
         # The fixtures fail on purpose; the tests check them.
         perSystem = {
