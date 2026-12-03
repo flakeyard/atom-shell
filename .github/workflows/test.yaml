@@ -40,7 +40,8 @@ jobs:
         "test-configs-editorconfig-assert","test-configs-nested",
         "test-configs-project","test-excluded",
         "test-follows","test-good","test-good-format","test-next-major",
-        "test-not-excluded","test-workspace","text","treefmt","workflows"]
+        "test-not-excluded","test-workspace","text","treefmt","workflows",
+        "workspace-tool-configs"]
       # Weekly, the apps that need the network: the links of the Markdown files
       # and the online audits of the workflows.
       apps: ${{ github.event_name == 'schedule' && '["markdown-links","workflows-online"]' || '[]' }}
@@ -55,5 +56,3 @@ jobs:
       # The test of .editorconfig on a second revision of treefmt-nix.
       allow-duplicates: '["github.com/numtide/treefmt-nix"]'
       renovate-presets: '["flakeyard/renovate-config"]'
-      # The default configurations of the atoms apply (FY-0037).
-      forbid-tool-configs: true
