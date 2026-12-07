@@ -15,7 +15,7 @@
     # own options while useEditorConfig is true; only the test of
     # .editorconfig on it uses this input.
     treefmt-nix-assert = {
-      url = "git+https://github.com/numtide/treefmt-nix?ref=main&rev=a0a97e31a897a3537eea5c49df4f8adaa83b3b37&shallow=1";
+      url = "git+https://github.com/numtide/treefmt-nix?ref=main&rev=a6b1779a5e91ce6f4533c1dba3317c5f2d71510a&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     git-hooks = {
